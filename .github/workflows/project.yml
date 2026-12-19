@@ -14,7 +14,7 @@ on:
 
 jobs:
   ProjectAutomations:
-    uses: Oztechan/Global/.github/workflows/reusable-project.yml@d8b3e0c0daf818d599c0b068a95144207febdb22 # v1.0.169
+    uses: Oztechan/Global/.github/workflows/reusable-project.yml@a662fc394e6c617ad09a26612f61a84b21888316 # v1.0.171
     with:
       project_id: 1
       organization: SubMob
