@@ -86,8 +86,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release create "v${{ steps.version.outputs.version }}" --target "$GITHUB_SHA" --generate-notes
 
+  # A separate job, so it still runs when ci is cancelled or never gets a runner.
+  notify:
+    runs-on: ubuntu-26.04
+    needs: ci
+    if: always() && needs.ci.result != 'success'
+    steps:
       - name: Notify slack fail
-        if: failure()
         env:
           SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
         uses: voxmedia/github-action-slack-notify-build@373da97827332b19e753c84d1e5b7937dbe0fbfa # v2
