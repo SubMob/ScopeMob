@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Setup Gradle Repo
-        uses: Oztechan/Global/actions/setup-gradle-repo@a662fc394e6c617ad09a26612f61a84b21888316 # v1.0.171
+        uses: Oztechan/Global/actions/setup-gradle-repo@aca2276a46be10a0d65b9aacf1c1bb2c37cb50c1 # v1.0.173
 
       - name: Gradle Build
         run: ./gradlew build koverXmlReport --parallel
